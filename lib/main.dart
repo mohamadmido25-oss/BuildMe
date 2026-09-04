@@ -1,0 +1,62 @@
+import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+import 'package:google_fonts/google_fonts.dart';
+
+import 'features/main/main_screen.dart';
+import 'shared/providers/auth_provider.dart';
+import 'shared/providers/user_provider.dart';
+import 'shared/providers/task_provider.dart';
+import 'shared/providers/asia_provider.dart';
+import 'shared/providers/health_provider.dart';
+
+void main() {
+  WidgetsFlutterBinding.ensureInitialized();
+  runApp(
+    MultiProvider(
+      providers: [
+        ChangeNotifierProvider(create: (_) => AuthProvider()),
+        ChangeNotifierProvider(create: (_) => UserProvider()),
+        ChangeNotifierProvider(create: (_) => TaskProvider()),
+        ChangeNotifierProvider(create: (_) => AsiaProvider()),
+        ChangeNotifierProvider(create: (_) => HealthProvider()),
+      ],
+      child: const BuildMeApp(),
+    ),
+  );
+}
+
+class BuildMeApp extends StatelessWidget {
+  const BuildMeApp({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      title: 'BuildMe',
+      debugShowCheckedModeBanner: false,
+      themeMode: ThemeMode.dark,
+      darkTheme: ThemeData(
+        brightness: Brightness.dark,
+        scaffoldBackgroundColor: const Color(0xFF09090E),
+        primaryColor: const Color(0xFF7C3AED),
+        colorScheme: const ColorScheme.dark(
+          primary: Color(0xFF7C3AED),
+          secondary: Color(0xFF9061F9),
+          surface: Color(0xFF14131D),
+        ),
+        textTheme: GoogleFonts.plusJakartaSansTextTheme(ThemeData.dark().textTheme),
+      ),
+      theme: ThemeData(
+        brightness: Brightness.light,
+        scaffoldBackgroundColor: const Color(0xFFF9FAFB),
+        primaryColor: const Color(0xFF7C3AED),
+        colorScheme: const ColorScheme.light(
+          primary: Color(0xFF7C3AED),
+          secondary: Color(0xFF9061F9),
+          surface: Colors.white,
+        ),
+        textTheme: GoogleFonts.plusJakartaSansTextTheme(ThemeData.light().textTheme),
+      ),
+      home: const MainScreen(),
+    );
+  }
+}
