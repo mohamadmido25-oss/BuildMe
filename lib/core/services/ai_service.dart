@@ -1,11 +1,13 @@
 import 'dart:typed_data';
+import 'package:flutter/foundation.dart';
 import 'package:google_generative_ai/google_generative_ai.dart';
 
 class AiService {
-  static const String _apiKey = 'AQ.Ab8RN6I74tHO2HqjtEGarE6Bpe-w0SC0MsPUhxoHgw1KLuh8rg';
+  static const String _apiKey = 'AQ.Ab8RN6JTDq-sAUPbHT31nXKqsy3sT4VA-DyCXVvICybJKSDOSA';
+  static const String _modelName = 'gemini-3.6-flash';
 
   static final GenerativeModel _model = GenerativeModel(
-    model: 'gemini-1.5-flash',
+    model: _modelName,
     apiKey: _apiKey,
   );
 
@@ -18,6 +20,7 @@ class AiService {
       final response = await session.sendMessage(Content.text(message));
       return response.text;
     } catch (e) {
+      debugPrint("AiService sendMessage error: $e");
       return 'خطأ في الاتصال: $e';
     }
   }
@@ -27,6 +30,7 @@ class AiService {
       final response = await _model.generateContent([Content.text(prompt)]);
       return response.text;
     } catch (e) {
+      debugPrint("AiService generateResponse error: $e");
       return 'خطأ في الاتصال: $e';
     }
   }
@@ -42,6 +46,7 @@ class AiService {
       final response = await _model.generateContent(content);
       return response.text;
     } catch (e) {
+      debugPrint("AiService analyzeImage error: $e");
       return 'خطأ في تحليل الصورة: $e';
     }
   }
