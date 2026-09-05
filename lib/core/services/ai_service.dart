@@ -1,15 +1,17 @@
 import 'dart:typed_data';
 import 'package:flutter/foundation.dart';
+import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:google_generative_ai/google_generative_ai.dart';
 
 class AiService {
-  static const String _apiKey = 'AQ.Ab8RN6JTDq-sAUPbHT31nXKqsy3sT4VA-DyCXVvICybJKSDOSA';
-  static const String _modelName = 'gemini-3.6-flash';
+  static const String _modelName = 'gemini-1.5-flash';
 
-  static final GenerativeModel _model = GenerativeModel(
-    model: _modelName,
-    apiKey: _apiKey,
-  );
+  static String get _apiKey => dotenv.env['GEMINI_API_KEY'] ?? '';
+
+  static GenerativeModel get _model => GenerativeModel(
+        model: _modelName,
+        apiKey: _apiKey,
+      );
 
   static ChatSession startChat({List<Content>? history}) {
     return _model.startChat(history: history);
