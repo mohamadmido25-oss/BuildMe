@@ -83,6 +83,7 @@ class HealthProvider extends ChangeNotifier {
   }
 
   void _loadData() {
+    _waterIntakeMl = StorageService.loadWater();
     final inBodyData = StorageService.loadInBody();
     if (inBodyData != null) {
       _latestInBody = InBodyModel.fromMap(inBodyData);
@@ -108,11 +109,13 @@ class HealthProvider extends ChangeNotifier {
 
   void addWater(int amountMl) {
     _waterIntakeMl += amountMl;
+    StorageService.saveWater(_waterIntakeMl);
     notifyListeners();
   }
 
   void resetWater() {
     _waterIntakeMl = 0;
+    StorageService.saveWater(0);
     notifyListeners();
   }
 }

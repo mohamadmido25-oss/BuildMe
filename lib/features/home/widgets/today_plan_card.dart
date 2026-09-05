@@ -1,3 +1,4 @@
+import '../../../shared/providers/app_provider.dart';
 import 'package:flutter/material.dart';
 
 import 'package:provider/provider.dart';
@@ -77,7 +78,7 @@ class TodayPlanCard extends StatelessWidget {
                     child: GradientButton(
                       text: "Continue",
                       expanded: false,
-                      onPressed: () {},
+                      onPressed: () => context.read<AppProvider>().setTab(1),
                     ),
                   ),
                 ],

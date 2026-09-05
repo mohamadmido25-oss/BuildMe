@@ -1,12 +1,20 @@
 import 'package:flutter/material.dart';
-
 import '../../../core/constants/app_colors.dart';
 import '../../../core/constants/app_radius.dart';
-import '../../../core/constants/app_spacing.dart';
-import '../../../core/constants/app_text_styles.dart';
 
-class AnalyticsTabs extends StatelessWidget {
-  const AnalyticsTabs({super.key});
+class AnalyticsTabs extends StatefulWidget {
+  final ValueChanged<int>? onTabChanged;
+
+  const AnalyticsTabs({super.key, this.onTabChanged});
+
+  @override
+  State<AnalyticsTabs> createState() => _AnalyticsTabsState();
+}
+
+class _AnalyticsTabsState extends State<AnalyticsTabs> {
+  int _selectedIndex = 0;
+
+  final List<String> _tabs = ["Overview", "Weekly", "Monthly", "Yearly"];
 
   @override
   Widget build(BuildContext context) {
@@ -21,52 +29,34 @@ class AnalyticsTabs extends StatelessWidget {
         ),
       ),
       child: Row(
-        children: const [
-          _TabItem(
-            title: "Overview",
-            selected: true,
-          ),
-          _TabItem(title: "Weekly"),
-          _TabItem(title: "Monthly"),
-          _TabItem(title: "Yearly"),
-        ],
-      ),
-    );
-  }
-}
-
-class _TabItem extends StatelessWidget {
-  final String title;
-  final bool selected;
-
-  const _TabItem({
-    required this.title,
-    this.selected = false,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return Expanded(
-      child: AnimatedContainer(
-        duration: Duration(milliseconds: 250),
-        alignment: Alignment.center,
-        decoration: BoxDecoration(
-          color: selected
-              ? AppColors.primary
-              : Colors.transparent,
-          borderRadius: AppRadius.lg,
-        ),
-        child: Text(
-          title,
-          style: selected
-              ? AppTextStyles.labelLarge.copyWith(
-            color: Colors.white,
-            fontWeight: FontWeight.bold,
-          )
-              : AppTextStyles.subtitleDark(
-            AppTextStyles.labelLarge,
-          ),
-        ),
+        children: List.generate(_tabs.length, (index) {
+          final isSelected = _selectedIndex == index;
+          return Expanded(
+            child: InkWell(
+              onTap: () {
+                setState(() => _selectedIndex = index);
+                widget.onTabChanged?.call(index);
+              },
+              borderRadius: AppRadius.lg,
+              child: AnimatedContainer(
+                duration: const Duration(milliseconds: 200),
+                alignment: Alignment.center,
+                decoration: BoxDecoration(
+                  color: isSelected ? AppColors.primary : Colors.transparent,
+                  borderRadius: AppRadius.lg,
+                ),
+                child: Text(
+                  _tabs[index],
+                  style: TextStyle(
+                    color: isSelected ? Colors.white : Colors.white70,
+                    fontSize: 13,
+                    fontWeight: isSelected ? FontWeight.bold : FontWeight.w500,
+                  ),
+                ),
+              ),
+            ),
+          );
+        }),
       ),
     );
   }

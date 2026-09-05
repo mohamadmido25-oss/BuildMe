@@ -13,6 +13,7 @@ import 'shared/providers/user_provider.dart';
 import 'shared/providers/task_provider.dart';
 import 'shared/providers/asia_provider.dart';
 import 'shared/providers/health_provider.dart';
+import 'shared/providers/focus_provider.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -42,6 +43,7 @@ void main() async {
         ChangeNotifierProvider(create: (_) => TaskProvider()),
         ChangeNotifierProvider(create: (_) => AsiaProvider()),
         ChangeNotifierProvider(create: (_) => HealthProvider()),
+        ChangeNotifierProvider(create: (_) => FocusProvider()),
       ],
       child: const BuildMeApp(),
     ),

@@ -1,5 +1,4 @@
 import 'package:hive_flutter/hive_flutter.dart';
-
 import '../../models/task_model.dart';
 
 class StorageService {
@@ -15,50 +14,30 @@ class StorageService {
   static Box get _box => Hive.box(taskBox);
 
   // ==========================
-  // Save Tasks
+  // Water Persistence
   // ==========================
-
-  static Future<void> saveTasks(List<TaskModel> tasks) async {
-    final data = tasks.map((task) => task.toMap()).toList();
-
-    await _box.put('tasks', data);
+  static Future<void> saveWater(int amountMl) async {
+    await _box.put('water_intake_ml', amountMl);
+    await _box.flush();
   }
 
-  // ==========================
-  // Load Tasks
-  // ==========================
-
-  static List<TaskModel> loadTasks() {
-    final data = _box.get('tasks');
-
-    if (data == null) return [];
-
-    return List<Map<String, dynamic>>.from(
-      data.map(
-            (e) => Map<String, dynamic>.from(e),
-      ),
-    ).map((e) => TaskModel.fromMap(e)).toList();
+  static int loadWater() {
+    if (!Hive.isBoxOpen(taskBox)) return 0;
+    return _box.get('water_intake_ml', defaultValue: 0) as int;
   }
 
   // ==========================
   // InBody Data
   // ==========================
-
   static Future<void> saveInBody(Map<String, dynamic> data) async {
     await _box.put('latest_inbody', data);
+    await _box.flush();
   }
 
   static Map<String, dynamic>? loadInBody() {
+    if (!Hive.isBoxOpen(taskBox)) return null;
     final data = _box.get('latest_inbody');
     if (data == null) return null;
-    return Map<String, dynamic>.from(data);
-  }
-
-  // ==========================
-  // Clear Tasks
-  // ==========================
-
-  static Future<void> clearTasks() async {
-    await _box.delete('tasks');
+    return Map<String, dynamic>.from(data as Map);
   }
 }

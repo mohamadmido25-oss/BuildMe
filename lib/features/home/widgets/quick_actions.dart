@@ -1,15 +1,14 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
 import '../../../core/constants/app_colors.dart';
 import '../../../core/constants/app_spacing.dart';
 import '../../../core/constants/app_text_styles.dart';
 import '../../../shared/widgets/glass_card.dart';
 import 'quick_action_item.dart';
-
-import 'package:provider/provider.dart';
 import '../../../shared/providers/app_provider.dart';
 import '../../tasks/dialogs/add_task_dialog.dart';
-import '../../../core/routes/app_routes.dart';
+import '../../focus/focus_screen.dart';
 
 class QuickActions extends StatelessWidget {
   const QuickActions({super.key});
@@ -28,9 +27,7 @@ class QuickActions extends StatelessWidget {
               AppTextStyles.headlineSmall,
             ),
           ),
-
           const SizedBox(height: AppSpacing.xl),
-
           Row(
             children: [
               QuickActionItem(
@@ -44,23 +41,24 @@ class QuickActions extends StatelessWidget {
                   );
                 },
               ),
-
               const SizedBox(width: AppSpacing.lg),
-
               QuickActionItem(
                 icon: Icons.auto_awesome_rounded,
                 title: "Ask Asia",
                 color: Colors.purple,
-                onTap: () => appProvider.setTab(2), // Asia Tab
+                onTap: () => appProvider.setTab(2), // الانتقال لتبويب آسيا
               ),
-
               const SizedBox(width: AppSpacing.lg),
-
               QuickActionItem(
                 icon: Icons.timer_rounded,
                 title: "Focus Mode",
                 color: Colors.orangeAccent,
-                onTap: () => Navigator.pushNamed(context, AppRoutes.focus),
+                onTap: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(builder: (context) => const FocusScreen()),
+                  );
+                },
               ),
             ],
           ),

@@ -271,9 +271,30 @@ class _AddTaskDialogState extends State<AddTaskDialog> {
 
               const SizedBox(height: AppSpacing.xl),
 
-              ElevatedButton(
-                onPressed: _saveTask,
-                child: Text(isEdit ? "Update Mission" : "Create Mission"),
+              Row(
+                children: [
+                  Expanded(
+                    child: OutlinedButton(
+                      style: OutlinedButton.styleFrom(
+                        foregroundColor: Colors.white70,
+                        side: const BorderSide(color: Colors.white24),
+                        padding: const EdgeInsets.symmetric(vertical: 14),
+                      ),
+                      onPressed: () => Navigator.pop(context),
+                      child: const Text('Cancel'),
+                    ),
+                  ),
+                  const SizedBox(width: AppSpacing.md),
+                  Expanded(
+                    child: ElevatedButton(
+                      style: ElevatedButton.styleFrom(
+                        padding: const EdgeInsets.symmetric(vertical: 14),
+                      ),
+                      onPressed: _saveTask,
+                      child: Text(isEdit ? 'Update Mission' : 'Create Mission'),
+                    ),
+                  ),
+                ],
               ),
             ],
           ),

@@ -17,7 +17,7 @@ class MissionsCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return Consumer<TaskProvider>(
       builder: (context, taskProvider, child) {
-        final pendingTasks = taskProvider.pendingTasks.take(3).toList();
+        final pendingTasks = taskProvider.pendingTasks.take(4).toList();
 
         return GlassCard(
           child: Column(
@@ -29,9 +29,7 @@ class MissionsCard extends StatelessWidget {
                   AppTextStyles.headlineSmall,
                 ),
               ),
-
               const SizedBox(height: AppSpacing.xl),
-
               if (pendingTasks.isEmpty)
                 const Padding(
                   padding: EdgeInsets.symmetric(vertical: 20),
@@ -45,15 +43,20 @@ class MissionsCard extends StatelessWidget {
                 )
               else
                 ...pendingTasks.map((task) => MissionTile(
-                  title: task.title,
-                  subtitle: task.description ?? "No description",
-                  icon: task.category == TaskCategory.health
-                      ? Icons.fitness_center
-                      : Icons.task_alt_rounded,
-                  color: task.priority == 3 ? Colors.redAccent : AppColors.primary,
-                  completed: task.completed,
-                  streak: task.streakCount,
-                )),
+                      title: task.title,
+                      subtitle: task.startTime != null
+                          ? "${task.startTime!.hour.toString().padLeft(2, '0')}:${task.startTime!.minute.toString().padLeft(2, '0')} - ${task.description ?? ''}"
+                          : (task.description ?? "No description"),
+                      icon: task.category == TaskCategory.health
+                          ? Icons.fitness_center
+                          : Icons.task_alt_rounded,
+                      color: task.priority == 5
+                          ? Colors.redAccent
+                          : (task.priority >= 3 ? AppColors.primary : Colors.grey),
+                      completed: task.completed,
+                      streak: task.streakCount,
+                      onTap: () => taskProvider.toggleTask(task),
+                    )),
             ],
           ),
         );
