@@ -7,6 +7,7 @@ plugins {
 android {
     namespace = "com.example.buildme"
     compileSdk = flutter.compileSdkVersion
+    compileSdkExtension = 19
     ndkVersion = flutter.ndkVersion
 
     compileOptions {
