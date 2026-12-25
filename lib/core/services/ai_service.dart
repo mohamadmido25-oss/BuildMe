@@ -4,7 +4,7 @@ import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:google_generative_ai/google_generative_ai.dart';
 
 class AiService {
-  static const String _modelName = 'gemini-1.5-flash';
+  static const String _modelName = 'gemini-3.8-flash';
 
   static String get _apiKey => dotenv.env['GEMINI_API_KEY'] ?? '';
 
